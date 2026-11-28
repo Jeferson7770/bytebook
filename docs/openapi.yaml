@@ -1,0 +1,95 @@
+openapi: 3.0.3
+info:
+  title: Bytebook API
+  version: 1.0.0
+  description: API de checkout Pix integrada ao gateway Juntos Se Faz (staging).
+servers:
+  - url: http://localhost:3000
+paths:
+  /api/payments:
+    post:
+      summary: Cria um pagamento Pix
+      description: O preço vem do catálogo do servidor; o cliente envia apenas o productId.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [productId, customerName, customerEmail, customerDocument]
+              properties:
+                productId: { type: string, example: ebook-fullstack }
+                customerName: { type: string, minLength: 3, maxLength: 120 }
+                customerEmail: { type: string, format: email }
+                customerDocument: { type: string, description: CPF válido (com ou sem máscara), example: "529.982.247-25" }
+      responses:
+        "201":
+          description: Pagamento criado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PaymentResponse" }
+        "400": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { description: Limite de requisições excedido }
+        "502": { $ref: "#/components/responses/Error" }
+  /api/payments/{reference}:
+    get:
+      summary: Consulta o status de um pagamento
+      parameters:
+        - { name: reference, in: path, required: true, schema: { type: string, example: REF-00000000-0000-0000-0000-000000000000 } }
+      responses:
+        "200":
+          description: Pagamento encontrado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PaymentResponse" }
+        "404": { $ref: "#/components/responses/Error" }
+  /api/payments/{reference}/simulate-approval:
+    post:
+      summary: Simula a aprovação no sandbox (404 em produção)
+      parameters:
+        - { name: reference, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Status atualizado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PaymentResponse" }
+        "404": { $ref: "#/components/responses/Error" }
+  /health:
+    get:
+      summary: Healthcheck (inclui o banco de dados)
+      responses:
+        "200": { description: OK }
+        "503": { description: Banco indisponível }
+components:
+  schemas:
+    PaymentResponse:
+      type: object
+      properties:
+        success: { type: boolean }
+        data:
+          type: object
+          properties:
+            reference: { type: string }
+            productName: { type: string }
+            amountCents: { type: integer, example: 4990 }
+            status: { type: string, enum: [PENDING, PAID, FAILED, EXPIRED, CANCELED] }
+            pixCode: { type: string, nullable: true }
+            createdAt: { type: string, format: date-time }
+            updatedAt: { type: string, format: date-time }
+  responses:
+    Error:
+      description: Erro
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success: { type: boolean, example: false }
+              error:
+                type: object
+                properties:
+                  code: { type: string, example: VALIDATION_ERROR }
+                  message: { type: string }
+                  details: { type: array, items: { type: object } }

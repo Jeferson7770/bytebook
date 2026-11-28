@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: juntosefaz_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-juntosefaz_store}
+    ports:
+      # Exposto só no localhost da máquina. Porta externa 5433 para não colidir
+      # com um PostgreSQL local; a aplicação usa a porta interna 5432 (db:5432).
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-juntosefaz_store}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: juntosefaz_app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      NODE_ENV: ${NODE_ENV:-development}
+      DATABASE_URL: postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-juntosefaz_store}
+      JUNTOSEFAZ_BASE_URL: ${JUNTOSEFAZ_BASE_URL:-https://www.juntosefaz.com.br/gateway/api/v1}
+      JUNTOSEFAZ_API_KEY: ${JUNTOSEFAZ_API_KEY:-}
+      JUNTOSEFAZ_SANDBOX_MOCK: ${JUNTOSEFAZ_SANDBOX_MOCK:-false}
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:

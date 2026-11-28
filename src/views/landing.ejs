@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="<%= product.tagline %>">
+    <meta name="theme-color" content="#0f172a">
+    <title><%= product.name %> | <%= storeName %></title>
+    <link rel="stylesheet" href="/css/landing.css">
+</head>
+
+<body>
+    <% const price = (product.priceCents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); %>
+
+    <div class="demo-bar">Projeto de demonstração: usa o ambiente de testes do gateway e nenhum valor real é cobrado.</div>
+
+    <header class="nav">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg>
+            </span>
+            <%= storeName %>
+        </a>
+        <a class="btn btn-small" href="/checkout">Comprar</a>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <p class="eyebrow">Programação</p>
+                <h1><%= product.name %></h1>
+                <p class="lead"><%= product.tagline %></p>
+                <div class="hero-cta">
+                    <a class="btn" href="/checkout">Quero o ebook por <%= price %></a>
+                    <span class="hint">Pagamento único via Pix</span>
+                </div>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                <div class="book">
+                    <div class="book-spine"></div>
+                    <div class="book-cover">
+                        <span class="book-tag">Guia prático</span>
+                        <span class="book-title">Dev<br>Fullstack</span>
+                        <span class="book-sub">Do front-end ao pagamento</span>
+                        <div class="book-lines"><i></i><i></i><i></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="aprender">
+            <h2>O que você vai aprender</h2>
+            <div class="cards">
+                <% product.learn.forEach(function (item) { %>
+                <article class="card">
+                    <h3><%= item.title %></h3>
+                    <p><%= item.text %></p>
+                </article>
+                <% }) %>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="conteudo">
+            <div class="two-col">
+                <div>
+                    <h2>Conteúdo do ebook</h2>
+                    <p class="muted">Sete capítulos em sequência, cada um construindo sobre o anterior.</p>
+                </div>
+                <ol class="chapters">
+                    <% product.chapters.forEach(function (chapter, i) { %>
+                    <li>
+                        <span class="num"><%= i + 1 %></span>
+                        <div>
+                            <h3><%= chapter.title %></h3>
+                            <p><%= chapter.text %></p>
+                        </div>
+                    </li>
+                    <% }) %>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section" id="para-quem">
+            <h2>Para quem é</h2>
+            <ul class="audience">
+                <% product.audience.forEach(function (item) { %>
+                <li>
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                    <span><%= item %></span>
+                </li>
+                <% }) %>
+            </ul>
+        </section>
+
+        <section class="section section-alt" id="faq">
+            <h2>Perguntas frequentes</h2>
+            <div class="faq">
+                <% product.faq.forEach(function (item) { %>
+                <details>
+                    <summary><%= item.q %></summary>
+                    <p><%= item.a %></p>
+                </details>
+                <% }) %>
+            </div>
+        </section>
+
+        <section class="final">
+            <h2><%= product.name %></h2>
+            <p class="final-price"><%= price %></p>
+            <a class="btn btn-light" href="/checkout">Comprar agora com Pix</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© <%= new Date().getFullYear() %> <%= storeName %> · Projeto de demonstração do desafio técnico</p>
+    </footer>
+</body>
+
+</html>
