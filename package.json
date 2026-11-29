@@ -4,13 +4,17 @@
   "description": "Loja de produtos digitais com checkout Pix integrado ao gateway Juntos Se Faz (staging)",
   "private": true,
   "main": "src/app.js",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node src/app.js",
     "dev": "node --watch src/app.js",
     "test": "node --test"
   },
   "dependencies": {
+    "@neon/config": "^1.14.8",
+    "@neon/env": "^2.1.11",
     "axios": "^1.21.1",
     "dotenv": "^18.0.10",
     "ejs": "^7.0.2",
