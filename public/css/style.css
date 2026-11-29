@@ -1,16 +1,3 @@
-/* =====================================================================
-   ARQUIVO: public/css/style.css
-   O QUE É: o visual (cores, tamanhos, espaços) da página de CHECKOUT (/checkout).
-   COMO LER: CSS funciona assim -> "seletor { propriedade: valor; }".
-     - .nome   = elementos com class="nome" no HTML
-     - #nome   = elemento com id="nome"
-     - var(--x)= usa uma variável definida em :root (assim as cores ficam em um só lugar)
-   QUEM USA: src/views/index.ejs
-   ===================================================================== */
-
-/* VARIÁVEIS DE COR E TAMANHO usadas no arquivo todo. Mudou aqui, muda em tudo.
-   --ink/--text: cores de texto; --muted: cinza de apoio; --line: bordas; --primary: roxo dos botões;
-   --success/--danger: verde e vermelho; --radius: arredondamento dos cantos. */
 :root {
     --ink: #0f172a;
     --ink-soft: #1e293b;
@@ -27,19 +14,16 @@
     --radius: 12px;
 }
 
-/* Reset: tira margens/espaços padrão do navegador e faz o tamanho incluir borda e padding (box-sizing). */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-/* Garante que elementos com o atributo "hidden" realmente sumam (o JavaScript usa isso para mostrar/esconder). */
 [hidden] {
     display: none !important;
 }
 
-/* Fonte padrão (a do sistema do usuário), cor do texto, fundo e altura mínima da tela. */
 body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background: var(--surface);
@@ -49,16 +33,12 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* ---------- Layout em duas colunas ---------- */
-/* Grade de 2 colunas: resumo à esquerda (5 partes) e formulário à direita (6 partes). */
 .page {
     display: grid;
     grid-template-columns: minmax(300px, 5fr) minmax(380px, 6fr);
     min-height: 100vh;
 }
 
-/* ---------- Coluna do resumo ---------- */
-/* Painel escuro com degradê; display:flex em coluna empurra a nota final para baixo. */
 .summary {
     background: linear-gradient(160deg, var(--ink) 0%, #1e1b4b 100%);
     color: #e2e8f0;
@@ -69,7 +49,6 @@ body {
     gap: 40px;
 }
 
-/* Marca (logo + nome) no topo do resumo. */
 .brand {
     display: flex;
     align-items: center;
@@ -80,7 +59,6 @@ body {
     text-decoration: none;
 }
 
-/* Quadradinho do ícone da marca. */
 .brand-mark {
     display: grid;
     place-items: center;
@@ -91,12 +69,10 @@ body {
     color: #fff;
 }
 
-/* Miolo do resumo: título, preço, benefícios. */
 .summary-body {
     max-width: 420px;
 }
 
-/* Texto pequeno em maiúsculas acima do título. */
 .eyebrow {
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -106,7 +82,6 @@ body {
     margin-bottom: 12px;
 }
 
-/* Título do produto no resumo. */
 .summary h1 {
     color: #fff;
     font-size: clamp(26px, 3vw, 34px);
@@ -115,7 +90,6 @@ body {
     margin-bottom: 20px;
 }
 
-/* Preço grande em destaque. */
 .price {
     font-size: 40px;
     font-weight: 700;
@@ -123,21 +97,18 @@ body {
     letter-spacing: -0.02em;
 }
 
-/* Observação abaixo do preço ("Pagamento único via Pix"). */
 .price-note {
     font-size: 14px;
     color: #94a3b8;
     margin-bottom: 32px;
 }
 
-/* Lista de benefícios (sem marcadores padrão). */
 .benefits {
     list-style: none;
     display: grid;
     gap: 14px;
 }
 
-/* Cada benefício: ícone ao lado do texto (flex). */
 .benefits li {
     display: flex;
     align-items: center;
@@ -145,13 +116,11 @@ body {
     font-size: 15px;
 }
 
-/* Ícone de check dos benefícios. */
 .benefits svg {
     flex: none;
     color: #34d399;
 }
 
-/* Aviso "ambiente de testes" no rodapé do resumo. */
 .sandbox-note {
     font-size: 12px;
     color: #94a3b8;
@@ -159,8 +128,6 @@ body {
     padding-top: 16px;
 }
 
-/* ---------- Coluna do checkout ---------- */
-/* Coluna do formulário, centralizada. */
 .checkout {
     background: var(--surface);
     padding: 48px clamp(24px, 5vw, 72px);
@@ -170,35 +137,29 @@ body {
     align-self: center;
 }
 
-/* Cabeçalho do formulário (título e frase). */
 .checkout-head {
     margin-bottom: 28px;
 }
 
-/* Título "Finalizar compra". */
 .checkout-head h2 {
     font-size: 24px;
     font-weight: 700;
     color: var(--ink);
 }
 
-/* Texto de apoio do cabeçalho. */
 .checkout-head p {
     color: var(--muted);
     font-size: 14px;
     margin-top: 4px;
 }
 
-/* Linha "Comprando como... / Entrar ou criar conta". */
 .account-line {
     margin-top: 10px;
     font-size: 13px;
     color: var(--muted);
 }
 
-/* Links e botão de texto (como "Sair") com a mesma aparência de link. */
 .account-line a,
-/* Botão que parece link (usado no "Sair"): sem fundo nem borda. */
 .link-btn {
     color: var(--primary);
     font-weight: 600;
@@ -214,12 +175,10 @@ body {
     text-decoration: underline;
 }
 
-/* Bloco de um campo: rótulo + input + mensagem de erro. */
 .input-group {
     margin-bottom: 18px;
 }
 
-/* Rótulo do campo. */
 .input-group label {
     display: block;
     margin-bottom: 6px;
@@ -228,44 +187,38 @@ body {
     font-size: 14px;
 }
 
-/* Caixa de digitação: borda, espaço interno e cantos arredondados. */
 .input-group input {
     width: 100%;
     padding: 13px 14px;
     border: 1px solid #cbd5e1;
     border-radius: 10px;
     font: inherit;
-    font-size: 16px; /* 16px evita zoom automático no iOS */
+    font-size: 16px;
     color: var(--ink);
     background: #fff;
     transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-/* Cor do texto de exemplo dentro do campo. */
 .input-group input::placeholder {
     color: #94a3b8;
 }
 
-/* Campo selecionado: destaque roxo (ajuda quem navega pelo teclado). */
 .input-group input:focus {
     outline: none;
     border-color: var(--primary);
     box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
 }
 
-/* Campo com erro: borda vermelha (classe colocada pelo main.js). */
 .input-group input.invalid {
     border-color: var(--danger);
     box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
 }
 
-/* Campo travado (depois de gerar o Pix): aparência apagada. */
 .input-group input:disabled {
     background: #f8fafc;
     color: var(--muted);
 }
 
-/* Mensagem de erro embaixo de cada campo. */
 .field-error {
     display: block;
     margin-top: 6px;
@@ -273,7 +226,6 @@ body {
     font-size: 13px;
 }
 
-/* Caixa de aviso geral. */
 .alert {
     padding: 12px 14px;
     border-radius: 10px;
@@ -281,14 +233,12 @@ body {
     margin-bottom: 18px;
 }
 
-/* Variação de erro: fundo e borda avermelhados. */
 .alert-error {
     background: #fef2f2;
     border: 1px solid #fecaca;
     color: #991b1b;
 }
 
-/* BOTÃO padrão (roxo, largura total). */
 .btn {
     background: var(--primary);
     color: #fff;
@@ -309,41 +259,34 @@ body {
     gap: 8px;
 }
 
-/* Botão ao passar o mouse (só se não estiver desativado). */
 .btn:hover:not(:disabled) {
     background: var(--primary-hover);
 }
 
-/* Botão sendo clicado: afunda 1px. */
 .btn:active:not(:disabled) {
     transform: translateY(1px);
 }
 
-/* Contorno visível ao navegar com Tab (acessibilidade). */
 .btn:focus-visible {
     outline: 3px solid rgba(79, 70, 229, 0.4);
     outline-offset: 2px;
 }
 
-/* Botão desativado: cinza e cursor de proibido. */
 .btn:disabled {
     background: #94a3b8;
     cursor: not-allowed;
 }
 
-/* Botão verde ("Copiar código Pix"). */
 .btn-success {
     background: var(--success);
     padding: 12px;
     margin-bottom: 12px;
 }
 
-/* Verde mais escuro ao passar o mouse. */
 .btn-success:hover:not(:disabled) {
     background: #047857;
 }
 
-/* Botão secundário, com borda (ex.: "Simular pagamento aprovado"). */
 .btn-secondary {
     background: #fff;
     color: var(--primary);
@@ -353,12 +296,10 @@ body {
     font-size: 14px;
 }
 
-/* Hover do botão secundário. */
 .btn-secondary:hover:not(:disabled) {
     background: #eef2ff;
 }
 
-/* Frase com cadeado sob o botão do formulário. */
 .secure-note {
     display: flex;
     align-items: center;
@@ -370,8 +311,6 @@ body {
     text-align: center;
 }
 
-/* ---------- Caixa do Pix ---------- */
-/* Caixa que mostra o Pix gerado. */
 .pix-box {
     background: #f8fafc;
     border: 1px solid var(--line);
@@ -381,26 +320,22 @@ body {
     text-align: center;
 }
 
-/* Título da caixa do Pix. */
 .pix-box h2 {
     color: var(--ink);
     margin-bottom: 8px;
     font-size: 17px;
 }
 
-/* Título em vermelho quando o pagamento falha/expira. */
 .pix-box h2.is-error {
     color: var(--danger);
 }
 
-/* Instrução "copie o código abaixo". */
 .pix-hint {
     font-size: 13px;
     color: var(--muted);
     margin-bottom: 10px;
 }
 
-/* Área do código Pix (fonte monoespaçada, não redimensionável). */
 .pix-box textarea {
     width: 100%;
     height: 84px;
@@ -415,20 +350,17 @@ body {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-/* Mensagem "Código copiado!". */
 .copy-feedback {
     font-size: 13px;
     color: var(--success);
     margin-bottom: 8px;
 }
 
-/* Linha "Status: ...". */
 .status-line {
     font-size: 14px;
     color: var(--ink-soft);
 }
 
-/* Selo arredondado do status. As cores abaixo mudam conforme a classe aplicada pelo main.js. */
 .status-badge {
     display: inline-block;
     padding: 4px 12px;
@@ -437,45 +369,38 @@ body {
     font-weight: 700;
 }
 
-/* Amarelo: aguardando pagamento. */
 .status-pending {
     background: #fef3c7;
     color: #b45309;
 }
 
-/* Verde: pago. */
 .status-paid {
     background: #d1fae5;
     color: #047857;
 }
 
-/* Vermelho: falhou ou cancelado. */
 .status-failed,
 .status-canceled {
     background: #fee2e2;
     color: #b91c1c;
 }
 
-/* Cinza: expirado. */
 .status-expired {
     background: #e5e7eb;
     color: #4b5563;
 }
 
-/* Pagamento confirmado: destaca o sucesso e esconde o que não é mais necessário */
 .pix-box:has(.status-paid) {
     background: var(--success-bg);
     border-color: #a7f3d0;
     padding: 32px 24px;
 }
 
-/* Título maior em verde quando pago. */
 .pix-box:has(.status-paid) h2 {
     color: var(--success);
     font-size: 20px;
 }
 
-/* Esconde o que não serve mais depois de pago (instrução, código, botão copiar). */
 .pix-box:has(.status-paid) .pix-hint,
 .pix-box:has(.status-paid) textarea,
 .pix-box:has(.status-paid) #copyBtn,
@@ -483,8 +408,6 @@ body {
     display: none;
 }
 
-/* ---------- Responsivo ---------- */
-/* Em telas pequenas (até 860px, celulares): vira uma coluna só. */
 @media (max-width: 860px) {
     .page {
         grid-template-columns: 1fr;
@@ -519,15 +442,12 @@ body {
     }
 }
 
-/* Respeita quem pediu "menos animações" no sistema: remove transições. */
 @media (prefers-reduced-motion: reduce) {
     * {
         transition: none !important;
     }
 }
 
-
-/* Cartão "Comprando como": mostra nome e e-mail da conta (não são digitados de novo). */
 .buyer-card {
   background: #f8fafc;
   border: 1px solid #e2e8f0;

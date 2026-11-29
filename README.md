@@ -167,6 +167,7 @@ Copie `.env.example` para `.env` e preencha:
 | `JUNTOSEFAZ_BASE_URL` | URL base da API do gateway (staging) |
 | `JUNTOSEFAZ_API_KEY` | Token do painel do gateway (**não commitar**). Obrigatório, a menos que o mock esteja ligado |
 | `JUNTOSEFAZ_SANDBOX_MOCK` | `true` para simular o gateway localmente |
+| `ENABLE_SANDBOX_TOOLS` | `true` mantém o botão "Simular pagamento aprovado" também com `NODE_ENV=production` (demo hospedada no staging) |
 
 O `.env` está no `.gitignore`; só o `.env.example` é versionado. A senha do banco só é aplicada na **primeira** criação do volume: para trocá-la depois, use `docker compose down -v` (apaga os dados) ou `ALTER USER` dentro do banco.
 
@@ -207,7 +208,7 @@ Requer Node 20+ e um PostgreSQL acessível em `DATABASE_URL`.
 npm test
 ```
 
-São 51 testes (`node:test`), sem precisar de PostgreSQL nem de rede:
+São 52 testes (`node:test`), sem precisar de PostgreSQL nem de rede:
 
 | Arquivo | O que cobre |
 |---|---|
@@ -248,7 +249,7 @@ Nos testes de API, o banco é substituído por uma versão em memória (`tests/h
 
 O projeto roda em qualquer serviço que execute Docker e ofereça PostgreSQL (por exemplo, Render). Em resumo: crie um banco PostgreSQL, crie um *Web Service* a partir do `Dockerfile`, defina `DATABASE_URL` (a URL **interna** do banco), `JUNTOSEFAZ_API_KEY`, `JUNTOSEFAZ_BASE_URL` e `JUNTOSEFAZ_SANDBOX_MOCK=false`, e configure o health check em `/health`. Em produção o app confia no proxy HTTPS (`trust proxy`) para marcar o cookie como `Secure`.
 
-Atenção: com `NODE_ENV=production` o botão "Simular pagamento aprovado" é desativado. Para demonstrar o fluxo completo em uma versão hospedada de testes, use `NODE_ENV=development`.
+Atenção: com `NODE_ENV=production` o botão "Simular pagamento aprovado" é desativado. Para demonstrar o fluxo completo em uma versão hospedada de testes (staging, sem dinheiro real), defina `ENABLE_SANDBOX_TOOLS=true`; em um ambiente com pagamentos reais, deixe `false`.
 
 ## Uso de Inteligência Artificial
 

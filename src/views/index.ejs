@@ -1,9 +1,3 @@
-<%#
-  ARQUIVO: src/views/index.ejs
-  O QUE É: a página de checkout (rota "/checkout"): formulário, código Pix e status.
-  RECEBE do controller: product, storeName, user (sempre logado: a rota exige login) e sandboxTools (true fora de produção).
-  Comentários do EJS NÃO aparecem no HTML final.
-%>
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -12,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Checkout seguro com Pix — ambiente de testes.">
     <meta name="theme-color" content="#0f172a">
-    <%# Dois scripts externos: main.js (checkout, Pix, status) e auth.js (botão Sair). Nada de script inline por causa da CSP. %>
     <title>Checkout — <%= product.name %></title>
     <link rel="stylesheet" href="/css/style.css">
     <script src="/js/main.js" defer></script>
@@ -20,9 +13,7 @@
 </head>
 
 <body>
-    <%# Layout em duas colunas: resumo do pedido (esquerda) e formulário (direita). %>
     <div class="page">
-        <%# COLUNA 1: resumo do pedido. Os dados vêm do objeto product (catálogo do servidor). %>
         <aside class="summary" aria-label="Resumo do pedido">
             <a class="brand" href="/" aria-label="Voltar para a página do ebook">
                 <span class="brand-mark" aria-hidden="true">
@@ -34,11 +25,9 @@
             <div class="summary-body">
                 <p class="eyebrow">Resumo do pedido</p>
                 <h1><%= product.name %></h1>
-                <%# Preço: centavos / 100 formatado como R$. Só exibição; o valor cobrado é decidido no servidor. %>
                 <p class="price"><%= (product.priceCents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) %></p>
                 <p class="price-note">Pagamento único via Pix</p>
 
-                <%# Lista de benefícios; cada ícone de check é um SVG. %>
                 <ul class="benefits">
                     <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Aprovação em segundos com Pix</li>
                     <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Seus dados ficam protegidos</li>
@@ -49,37 +38,30 @@
             <p class="sandbox-note">Ambiente de testes: nenhum valor real é cobrado.</p>
         </aside>
 
-        <%# COLUNA 2: formulário de compra e caixa do Pix. %>
         <main class="checkout">
             <header class="checkout-head">
                 <h2>Finalizar compra</h2>
                 <p>Confira seus dados e informe o CPF para gerar o código Pix.</p>
-                <%# Esta página só abre para quem está logado (a rota exige login). Mostramos quem está comprando. %>
                 <p class="account-line">
                     <a href="/pedidos">Meus pedidos</a> ·
                     <button type="button" class="link-btn" id="logoutBtn">Sair</button>
                 </p>
             </header>
 
-            <%# Caixa de erro geral; começa escondida (hidden) e main.js a mostra quando precisar. %>
             <div id="formAlert" class="alert alert-error" role="alert" hidden></div>
 
-            <%# Formulário: data-product-id leva só o id do produto ao JavaScript. novalidate = nós mesmos validamos (navegador e servidor). %>
             <form id="checkoutForm" data-product-id="<%= product.id %>" novalidate>
-                <%# Dados da CONTA (nome e e-mail): vêm do cadastro, não são digitados de novo. Como em um e-commerce comum. %>
                 <div class="buyer-card">
                     <p class="buyer-label">Comprando como</p>
                     <p class="buyer-name"><%= user.name %></p>
                     <p class="buyer-email"><%= user.email %></p>
                 </div>
-                <%# Campo CPF: main.js aplica a máscara 000.000.000-00; inputmode numeric abre teclado numérico no celular. %>
                 <div class="input-group">
                     <label for="customerDocument">CPF</label>
                     <input type="text" id="customerDocument" name="customerDocument" required maxlength="14"
                         inputmode="numeric" autocomplete="off" placeholder="000.000.000-00">
                     <small class="field-error" id="error-customerDocument" hidden></small>
                 </div>
-                <%# Botão de envio: main.js intercepta o submit e chama POST /api/payments. %>
                 <button type="submit" id="submitBtn" class="btn">Gerar Pagamento Pix</button>
                 <p class="secure-note">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
@@ -87,24 +69,19 @@
                 </p>
             </form>
 
-            <%# Caixa do Pix: começa escondida; aparece depois que o servidor devolve o código. aria-live avisa leitores de tela quando o conteúdo muda. %>
             <section id="pixContainer" class="pix-box" hidden aria-live="polite">
                 <h2 id="pixTitle">Pix gerado com sucesso!</h2>
                 <p class="pix-hint">Copie o código abaixo e pague no app do seu banco:</p>
-                <%# Código "copia e cola" (somente leitura). %>
                 <textarea id="pixCodeText" readonly aria-label="Código Pix copia e cola"></textarea>
                 <button type="button" id="copyBtn" class="btn btn-success">Copiar código Pix</button>
                 <p id="copyFeedback" class="copy-feedback" hidden>Código copiado!</p>
-                <%# Selo de status; main.js troca o texto e a cor (PENDING, PAID...) a cada consulta. %>
                 <p class="status-line">Status: <span id="paymentStatus" class="status-badge status-pending">Aguardando pagamento</span></p>
                 <a href="/" id="newPurchaseBtn" class="btn btn-secondary" hidden>Voltar para a loja</a>
-                <%# Botão de simulação: só existe se sandboxTools for verdadeiro (nunca em produção). %>
                 <% if (sandboxTools) { %>
                 <button type="button" id="simulateBtn" class="btn btn-secondary">Simular pagamento aprovado (somente testes)</button>
                 <% } %>
             </section>
 
-            <%# Aviso para quem desativou o JavaScript (o checkout depende dele). %>
             <noscript>
                 <p class="alert alert-error">Ative o JavaScript para finalizar a compra.</p>
             </noscript>

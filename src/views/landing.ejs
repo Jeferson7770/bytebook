@@ -1,36 +1,24 @@
-<%#
-  ARQUIVO: src/views/landing.ejs
-  O QUE É: a página de vendas do ebook (rota "/").
-  RECEBE do controller: product (dados do ebook), storeName (nome da loja) e user (usuário logado ou null).
-  Comentários do EJS NÃO aparecem no HTML final.
-%>
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <%# Descrição para buscadores; o sinal de igual no EJS insere o texto já "escapado" (seguro contra XSS). %>
     <meta name="description" content="<%= product.tagline %>">
     <meta name="theme-color" content="#0f172a">
     <title><%= product.name %> | <%= storeName %></title>
-    <%# Estilos da página e script de login/logout (arquivo externo: a CSP do Helmet bloqueia scripts inline). %>
     <link rel="stylesheet" href="/css/landing.css">
     <script src="/js/auth.js" defer></script>
 </head>
 
 <body>
-    <%# Formata o preço: centavos / 100 e mostra como moeda brasileira (R$ 49,90). %>
     <% const price = (product.priceCents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); %>
 
-    <%# Faixa avisando que é demonstração (sem dinheiro real). %>
     <div class="demo-bar">Projeto de demonstração: usa o ambiente de testes do gateway e nenhum valor real é cobrado.</div>
 
-    <%# Inclui o cabeçalho. O traço no EJS insere HTML sem escapar (necessário para include). %>
     <%- include('partials/header') %>
 
     <main>
-        <%# SEÇÃO 1 (hero): título, frase de destaque e botão de compra. Dados vêm de "product" (src/config/products.js). %>
         <section class="hero">
             <div class="hero-text">
                 <p class="eyebrow">Programação</p>
@@ -42,7 +30,6 @@
                 </div>
             </div>
 
-            <%# Capa do ebook desenhada só com HTML/CSS (aria-hidden: leitores de tela ignoram, é decoração). %>
             <div class="hero-visual" aria-hidden="true">
                 <div class="book">
                     <div class="book-spine"></div>
@@ -56,7 +43,6 @@
             </div>
         </section>
 
-        <%# SEÇÃO 2: "O que você vai aprender". LOOP: repete um card para cada item de product.learn. %>
         <section class="section" id="aprender">
             <h2>O que você vai aprender</h2>
             <div class="cards">
@@ -69,7 +55,6 @@
             </div>
         </section>
 
-        <%# SEÇÃO 3: lista numerada de capítulos. LOOP com índice i (começa em 0, por isso mostramos i + 1). %>
         <section class="section section-alt" id="conteudo">
             <div class="two-col">
                 <div>
@@ -90,7 +75,6 @@
             </div>
         </section>
 
-        <%# SEÇÃO 4: público-alvo. LOOP sobre product.audience, com um ícone de "check" (SVG) em cada item. %>
         <section class="section" id="para-quem">
             <h2>Para quem é</h2>
             <ul class="audience">
@@ -103,7 +87,6 @@
             </ul>
         </section>
 
-        <%# SEÇÃO 5: perguntas frequentes. <details>/<summary> abre e fecha sozinho, sem JavaScript. %>
         <section class="section section-alt" id="faq">
             <h2>Perguntas frequentes</h2>
             <div class="faq">
@@ -116,7 +99,6 @@
             </div>
         </section>
 
-        <%# SEÇÃO FINAL: chamada para compra com o preço. %>
         <section class="final">
             <h2><%= product.name %></h2>
             <p class="final-price"><%= price %></p>
@@ -124,7 +106,6 @@
         </section>
     </main>
 
-    <%# Rodapé; new Date().getFullYear() imprime o ano atual. %>
     <footer class="footer">
         <p>© <%= new Date().getFullYear() %> <%= storeName %> · Projeto de demonstração do desafio técnico</p>
     </footer>

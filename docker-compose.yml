@@ -33,6 +33,7 @@ services:
       JUNTOSEFAZ_BASE_URL: ${JUNTOSEFAZ_BASE_URL:-https://www.juntosefaz.com.br/gateway/api/v1}
       JUNTOSEFAZ_API_KEY: ${JUNTOSEFAZ_API_KEY:-}
       JUNTOSEFAZ_SANDBOX_MOCK: ${JUNTOSEFAZ_SANDBOX_MOCK:-false}
+      ENABLE_SANDBOX_TOOLS: ${ENABLE_SANDBOX_TOOLS:-false}
     ports:
       - "3000:3000"
 

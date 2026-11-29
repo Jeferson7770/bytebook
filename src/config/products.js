@@ -1,28 +1,10 @@
-// =====================================================================
-// ARQUIVO: src/config/products.js
-// O QUE É: o catálogo de produtos (hoje, só um ebook).
-// O QUE FAZ: guarda nome, preço e os textos da página de vendas, e oferece
-//            duas funções para buscar um produto.
-// QUEM USA: checkoutService.js (para pegar o preço) e as views (para os textos).
-// POR QUE AQUI: o preço mora no servidor para o cliente não conseguir
-//               alterar o valor pelo navegador.
-// =====================================================================
-
-// Catálogo no servidor: o preço NUNCA vem do navegador.
-// Valores em centavos para evitar erros de ponto flutuante.
-// O conteúdo de vitrine (tagline, capítulos, FAQ) também fica aqui, para a
-// página de vendas e o checkout lerem da mesma fonte.
-// Objeto onde a chave é o id do produto.
 const products = {
   "ebook-fullstack": {
     id: "ebook-fullstack",
     name: "Ebook Dev Fullstack",
-    // 4990 centavos = R$ 49,90 (inteiro, sem erro de arredondamento)
     priceCents: 4990,
-    // Frase de destaque da página de vendas
     tagline:
       "Um guia direto ao ponto para sair do zero e construir aplicações completas: interface, API, banco de dados e pagamentos.",
-    // "O que você vai aprender": cards da página de vendas
     learn: [
       {
         title: "Front-end moderno",
@@ -49,7 +31,6 @@ const products = {
         text: "Empacote a aplicação com Docker e Compose e rode o mesmo ambiente em qualquer máquina.",
       },
     ],
-    // Lista de capítulos exibida na página de vendas
     chapters: [
       {
         title: "Como a web funciona",
@@ -80,13 +61,11 @@ const products = {
         text: "Dockerfile, Compose, variáveis de ambiente e checklist de publicação.",
       },
     ],
-    // Para quem é o ebook
     audience: [
       "Quem está começando em desenvolvimento web e quer um projeto completo de ponta a ponta",
       "Estudantes que querem montar um portfólio com integração de pagamentos",
       "Desenvolvedores front-end que querem entender o back-end",
     ],
-    // Perguntas frequentes (q = pergunta, a = resposta)
     faq: [
       {
         q: "Preciso saber programar para começar?",
@@ -108,19 +87,14 @@ const products = {
   },
 };
 
-// Produto usado nas páginas quando não se escolhe nenhum.
 const DEFAULT_PRODUCT_ID = "ebook-fullstack";
 
-// Busca um produto pelo id. Devolve null se não existir.
-// hasOwnProperty evita que ids como "constructor" ou "__proto__" (heranças do JavaScript)
-// sejam aceitos como se fossem produtos (segurança).
 function getProduct(id) {
   return Object.prototype.hasOwnProperty.call(products, id)
     ? products[id]
     : null;
 }
 
-// Devolve o produto padrão (usado para montar as páginas de venda e de checkout).
 function getDefaultProduct() {
   return products[DEFAULT_PRODUCT_ID];
 }
