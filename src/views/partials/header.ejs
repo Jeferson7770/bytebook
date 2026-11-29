@@ -1,0 +1,40 @@
+<%#
+  ARQUIVO: src/views/partials/header.ejs
+  O QUE É: pedaço de página reutilizável (cabeçalho do site).
+  QUEM USA: landing, checkout, login, cadastro e pedidos, via include('partials/header').
+  Comentários do EJS (os que começam com porcentagem e cerquilha) NÃO aparecem no HTML final.
+%>
+<%# Barra superior (marca + links). Variáveis: "user" = usuário logado (ou null); "storeName" = nome da loja; "minimal" = só a marca. %>
+<header class="nav">
+    <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg>
+        </span>
+        <%= storeName %>
+    </a>
+    <%# Páginas de login/cadastro passam minimal: true e ficam só com a marca (sem distrações). %>
+    <% if (!locals.minimal) { %>
+    <nav class="nav-links" aria-label="Principal">
+        <%# Chamada principal primeiro e sempre uma só. Sem login, /checkout leva ao login e volta ao checkout. %>
+        <a class="btn btn-small" href="/checkout">Comprar</a>
+        <% if (user) { %>
+        <%# LOGADO: menu da conta (sem JavaScript: <details> abre/fecha sozinho). Mostra a inicial do nome; dentro: e-mail, Meus pedidos e Sair (tratado em public/js/auth.js). %>
+        <details class="user-menu">
+            <summary aria-label="Menu da conta">
+                <span class="avatar" aria-hidden="true"><%= user.name.trim().charAt(0).toUpperCase() %></span>
+                <span class="user-name"><%= user.name.split(' ')[0] %></span>
+                <svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="menu-panel">
+                <p class="menu-email"><%= user.email %></p>
+                <a href="/pedidos">Meus pedidos</a>
+                <button type="button" id="logoutBtn">Sair</button>
+            </div>
+        </details>
+        <% } else { %>
+        <%# VISITANTE: link "Entrar". %>
+        <a class="nav-link" href="/entrar">Entrar</a>
+        <% } %>
+    </nav>
+    <% } %>
+</header>

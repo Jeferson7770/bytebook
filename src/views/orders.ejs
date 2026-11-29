@@ -1,0 +1,73 @@
+<%#
+  ARQUIVO: src/views/orders.ejs
+  O QUE É: a página "Meus pedidos" (rota "/pedidos", exige login).
+  RECEBE do controller: user (usuário logado), orders (lista de pedidos dele) e storeName.
+  Cada usuário só vê os próprios pedidos (o filtro é feito no banco por user_id).
+%>
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Meus pedidos | <%= storeName %></title>
+    <link rel="stylesheet" href="/css/landing.css">
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/orders.js" defer></script>
+</head>
+
+<body>
+    <%# Funções auxiliares da página: labels traduz o status, money formata centavos em R$, when formata a data no fuso de São Paulo. %>
+    <%
+        const labels = { PENDING: 'Aguardando pagamento', PAID: 'Pago', FAILED: 'Falhou', EXPIRED: 'Expirado', CANCELED: 'Cancelado' };
+        const money = (cents) => (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        const when = (value) => new Date(value).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' });
+    %>
+    <%# Cabeçalho comum (com botão Comprar). %>
+    <%- include('partials/header') %>
+
+    <main class="account account-wide">
+        <h1>Meus pedidos</h1>
+        <p class="muted">Compras feitas com a conta de <strong><%= user.email %></strong>.</p>
+
+        <%# SE não há pedidos: mostra mensagem vazia e botão de compra. SENÃO: lista os pedidos. %>
+        <% if (orders.length === 0) { %>
+        <div class="empty">
+            <p>Você ainda não fez nenhuma compra com esta conta.</p>
+            <a class="btn" href="/checkout">Comprar agora</a>
+        </div>
+        <% } else { %>
+        <%# Lista de pedidos (do mais recente ao mais antigo, ordem vinda do banco). %>
+        <ul class="orders">
+            <%# LOOP: um item <li> para cada pedido. %>
+            <% orders.forEach(function (order) { %>
+            <li class="order" data-reference="<%= order.reference %>">
+                <div class="order-main">
+                    <h2><%= order.productName %></h2>
+                    <p class="muted"><%= when(order.createdAt) %> · <%= money(order.amountCents) %></p>
+                    <p class="order-ref">Pedido <%= order.reference %></p>
+                </div>
+                <div class="order-side">
+                    <%# Selo de status: a classe muda conforme o status (ex.: status-paid) para trocar a cor. %>
+                    <span class="status-badge status-<%= order.status.toLowerCase() %>" data-role="badge"><%= labels[order.status] || order.status %></span>
+                    <%# Só pedidos pendentes têm o botão "Verificar status" (tratado por public/js/orders.js). %>
+                    <% if (order.status === 'PENDING') { %>
+                    <button type="button" class="btn btn-small btn-outline js-check" data-reference="<%= order.reference %>">Verificar status</button>
+                    <% } %>
+                </div>
+                <%# O código Pix só é mostrado enquanto o pedido está pendente (decisão de segurança no servidor). %>
+                <% if (order.status === 'PENDING' && order.pixCode) { %>
+                <details class="order-pix" data-role="pix">
+                    <summary>Ver código Pix</summary>
+                    <textarea readonly aria-label="Código Pix copia e cola"><%= order.pixCode %></textarea>
+                </details>
+                <% } %>
+            </li>
+            <% }) %>
+        </ul>
+        <% } %>
+    </main>
+</body>
+
+</html>

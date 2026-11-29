@@ -1,3 +1,13 @@
+/* =====================================================================
+   ARQUIVO: public/css/landing.css
+   O QUE É: o visual da PÁGINA DE VENDAS (/), e também das páginas de
+            login, cadastro e "Meus pedidos".
+   COMO LER: "seletor { propriedade: valor; }". .nome = class, #nome = id,
+             var(--x) = variável definida em :root (cores em um só lugar).
+   QUEM USA: landing.ejs, login.ejs, register.ejs, orders.ejs e o cabeçalho.
+   ===================================================================== */
+
+/* VARIÁVEIS DE COR (--ink, --primary, --muted...) usadas no arquivo todo. */
 :root {
     --ink: #0f172a;
     --ink-soft: #1e293b;
@@ -11,9 +21,12 @@
     --accent: #34d399;
 }
 
+/* Reset: tira margens padrão e faz o tamanho incluir borda/padding. */
 * { box-sizing: border-box; margin: 0; padding: 0; }
+/* Rolagem suave ao clicar em links internos. */
 html { scroll-behavior: smooth; }
 
+/* Fonte, cor e fundo padrão da página. */
 body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     color: var(--text);
@@ -22,9 +35,12 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* Títulos com a cor escura e linhas apertadas. */
 h1, h2, h3 { color: var(--ink); line-height: 1.2; }
+/* Links herdam a cor do texto ao redor. */
 a { color: inherit; }
 
+/* Faixa escura no topo avisando que é demonstração. */
 .demo-bar {
     background: var(--ink);
     color: #cbd5e1;
@@ -34,6 +50,7 @@ a { color: inherit; }
 }
 
 /* ---------- Navegação ---------- */
+/* Barra de navegação do topo (marca à esquerda, links à direita). */
 .nav {
     display: flex;
     align-items: center;
@@ -43,6 +60,7 @@ a { color: inherit; }
     padding: 18px 24px;
 }
 
+/* Marca (logo + nome da loja). */
 .brand {
     display: flex;
     align-items: center;
@@ -53,6 +71,7 @@ a { color: inherit; }
     text-decoration: none;
 }
 
+/* Quadradinho do ícone da marca. */
 .brand-mark {
     display: grid;
     place-items: center;
@@ -64,6 +83,7 @@ a { color: inherit; }
 }
 
 /* ---------- Botões ---------- */
+/* BOTÃO padrão da página (roxo, cantos arredondados). */
 .btn {
     display: inline-block;
     background: var(--primary);
@@ -75,14 +95,21 @@ a { color: inherit; }
     border-radius: 10px;
     transition: background 0.15s, transform 0.05s;
 }
+/* Hover: roxo mais escuro. */
 .btn:hover { background: var(--primary-hover); }
+/* Ao clicar, afunda 1px. */
 .btn:active { transform: translateY(1px); }
+/* Contorno visível ao navegar com Tab. */
 .btn:focus-visible { outline: 3px solid rgba(79, 70, 229, 0.4); outline-offset: 2px; }
+/* Botão menor (usado no cabeçalho e em pedidos). */
 .btn-small { padding: 9px 18px; font-size: 14px; }
+/* Botão claro, para fundo escuro (chamada final). */
 .btn-light { background: #fff; color: var(--ink); }
+/* Hover do botão claro. */
 .btn-light:hover { background: #e0e7ff; }
 
 /* ---------- Hero ---------- */
+/* HERO: primeira dobra da página, texto de um lado e capa do outro (grade de 2 colunas). */
 .hero {
     max-width: 1120px;
     margin: 0 auto;
@@ -93,6 +120,7 @@ a { color: inherit; }
     align-items: center;
 }
 
+/* Rótulo pequeno em maiúsculas acima do título. */
 .eyebrow {
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -102,14 +130,20 @@ a { color: inherit; }
     margin-bottom: 14px;
 }
 
+/* Título principal; clamp() faz o tamanho se adaptar à largura da tela. */
 .hero h1 { font-size: clamp(34px, 5vw, 52px); letter-spacing: -0.02em; margin-bottom: 18px; }
+/* Frase de destaque sob o título. */
 .lead { font-size: 19px; color: var(--text); max-width: 520px; margin-bottom: 28px; }
+/* Linha do botão de compra + observação. */
 .hero-cta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+/* Texto pequeno de apoio. */
 .hint { font-size: 14px; color: var(--muted); }
 
 /* ---------- Capa do ebook (desenhada em CSS) ---------- */
+/* Centraliza a capa do ebook. */
 .hero-visual { display: grid; place-items: center; }
 
+/* Livro 3D simples desenhado só com CSS (sem imagem). */
 .book {
     position: relative;
     width: min(280px, 70vw);
@@ -118,6 +152,7 @@ a { color: inherit; }
     filter: drop-shadow(0 24px 30px rgba(15, 23, 42, 0.35));
 }
 
+/* Lombada do livro. */
 .book-spine {
     position: absolute;
     inset: 0 auto 0 0;
@@ -126,6 +161,7 @@ a { color: inherit; }
     border-radius: 6px 0 0 6px;
 }
 
+/* Capa do livro (degradê). */
 .book-cover {
     position: absolute;
     inset: 0 0 0 10px;
@@ -137,6 +173,7 @@ a { color: inherit; }
     color: #fff;
 }
 
+/* Etiqueta "Guia prático" na capa. */
 .book-tag {
     align-self: flex-start;
     font-size: 11px;
@@ -148,6 +185,7 @@ a { color: inherit; }
     border-radius: 999px;
 }
 
+/* Título grande na capa. */
 .book-title {
     margin-top: auto;
     font-size: 40px;
@@ -156,30 +194,49 @@ a { color: inherit; }
     letter-spacing: -0.02em;
 }
 
+/* Subtítulo da capa. */
 .book-sub { margin-top: 10px; font-size: 13px; color: #c7d2fe; }
 
+/* Três linhas decorativas na capa. */
 .book-lines { margin-top: 22px; display: grid; gap: 6px; }
+/* Cada linha decorativa (barrinha). */
 .book-lines i { display: block; height: 4px; border-radius: 2px; background: var(--accent); width: 60%; }
+/* A 2ª barra é mais curta e mais clara. */
 .book-lines i:nth-child(2) { width: 40%; opacity: 0.7; }
+/* A 3ª barra é ainda mais curta. */
 .book-lines i:nth-child(3) { width: 24%; opacity: 0.45; }
 
 /* ---------- Seções ---------- */
+/* Bloco padrão de conteúdo, com largura máxima centralizada. */
 .section { padding: 72px 24px; max-width: 1120px; margin: 0 auto; }
+/* Variação com fundo diferente, ocupando a largura toda. */
 .section-alt { max-width: none; background: var(--alt); border-block: 1px solid var(--line); }
+/* Mantém o conteúdo interno centralizado dentro do fundo largo. */
 .section-alt > * { max-width: 1072px; margin-inline: auto; }
+/* Título de cada seção. */
 .section h2 { font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -0.01em; margin-bottom: 28px; }
+/* Texto em cinza (secundário). */
 .muted { color: var(--muted); }
 
+/* Grade de 3 colunas dos cards "O que você vai aprender". */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+/* Cada card: fundo branco, borda e cantos arredondados. */
 .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+/* Título do card. */
 .card h3 { font-size: 18px; margin-bottom: 8px; }
+/* Texto do card. */
 .card p { font-size: 15px; }
 
+/* Duas colunas: título à esquerda e capítulos à direita. */
 .two-col { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px; align-items: start; }
+/* Título da coluna da esquerda. */
 .two-col h2 { margin-bottom: 12px; }
 
+/* Lista de capítulos (sem marcadores; a numeração é um círculo próprio). */
 .chapters { list-style: none; display: grid; gap: 18px; }
+/* Cada capítulo: número ao lado do texto. */
 .chapters li { display: flex; gap: 16px; }
+/* Círculo com o número do capítulo. */
 .chapters .num {
     flex: none;
     display: grid;
@@ -191,32 +248,47 @@ a { color: inherit; }
     color: var(--primary);
     font-weight: 700;
 }
+/* Título do capítulo. */
 .chapters h3 { font-size: 17px; margin-bottom: 2px; }
+/* Descrição do capítulo. */
 .chapters p { font-size: 15px; color: var(--muted); }
 
+/* Lista "Para quem é". */
 .audience { list-style: none; display: grid; gap: 14px; max-width: 720px; }
+/* Cada item: ícone + texto. */
 .audience li { display: flex; gap: 12px; align-items: flex-start; }
+/* Ícone de check verde. */
 .audience svg { flex: none; color: #059669; margin-top: 3px; }
 
+/* Lista de perguntas frequentes. */
 .faq { display: grid; gap: 12px; grid-template-columns: minmax(0, 760px); }
+/* Cada pergunta é um bloco que abre e fecha. */
 .faq details { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+/* A pergunta (parte clicável). */
 .faq summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+/* Contorno ao navegar com o teclado. */
 .faq summary:focus-visible { outline: 3px solid rgba(79, 70, 229, 0.4); outline-offset: 4px; border-radius: 4px; }
+/* Resposta que aparece ao abrir. */
 .faq details p { margin-top: 10px; font-size: 15px; }
 
 /* ---------- Chamada final ---------- */
+/* Faixa final escura com chamada de compra. */
 .final {
     background: linear-gradient(160deg, var(--ink) 0%, #1e1b4b 100%);
     color: #e2e8f0;
     text-align: center;
     padding: 80px 24px;
 }
+/* Título da faixa final (branco). */
 .final h2 { color: #fff; font-size: clamp(26px, 3.6vw, 36px); margin-bottom: 8px; }
+/* Preço grande da faixa final. */
 .final-price { font-size: 44px; font-weight: 800; color: #fff; margin-bottom: 24px; letter-spacing: -0.02em; }
 
+/* Rodapé. */
 .footer { text-align: center; padding: 28px 24px; font-size: 13px; color: var(--muted); }
 
 /* ---------- Responsivo ---------- */
+/* CELULAR (até 860px): colunas viram uma só e os espaços diminuem. */
 @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; padding: 32px 20px 56px; gap: 40px; }
     .hero-visual { order: -1; }
@@ -229,11 +301,169 @@ a { color: inherit; }
     .btn-small { width: auto; }
 }
 
+/* TABLET: ajustes intermediários. */
 @media (min-width: 861px) and (max-width: 1020px) {
     .cards { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* Respeita quem pediu "menos animações" no sistema. */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     * { transition: none !important; }
 }
+
+/* ---------- Conta e histórico ---------- */
+/* Links da conta (Meus pedidos, Entrar/Sair, Comprar). */
+.nav-links { display: flex; align-items: center; gap: 18px; font-size: 15px; }
+/* Links comuns do menu (menos os que são botões). */
+.nav-links a:not(.btn) { color: var(--text); text-decoration: none; font-weight: 500; }
+/* Hover dos links do menu. */
+.nav-links a:not(.btn):hover { color: var(--primary); }
+/* Primeiro nome do usuário logado. */
+.nav-user { font-weight: 600; color: var(--ink); }
+/* Botão com aparência de link (usado no "Sair"). */
+.link-btn {
+    background: none; border: none; padding: 0; font: inherit; font-weight: 500;
+    color: var(--primary); cursor: pointer; text-decoration: underline;
+}
+/* Contorno ao navegar com o teclado. */
+.link-btn:focus-visible, .nav-links a:focus-visible { outline: 3px solid rgba(79, 70, 229, 0.4); outline-offset: 3px; border-radius: 4px; }
+
+/* Coluna central estreita das páginas de login/cadastro. */
+.account { max-width: 440px; margin: 0 auto; padding: 40px 24px 80px; }
+/* Versão mais larga (página de pedidos). */
+.account-wide { max-width: 760px; }
+/* Título das páginas de conta. */
+.account h1 { font-size: 28px; margin-bottom: 6px; }
+/* Cartão branco que envolve o formulário. */
+.account-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 32px; box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.12);
+}
+/* Texto de apoio dentro do cartão. */
+.account-card .muted { margin-bottom: 22px; font-size: 14px; }
+/* Frase "Ainda não tem conta? Criar conta". */
+.account-switch { margin-top: 18px; text-align: center; font-size: 14px; color: var(--muted); }
+/* Link dessa frase. */
+.account-switch a { color: var(--primary); font-weight: 600; }
+
+/* Bloco de um campo: rótulo + input + erro. */
+.input-group { margin-bottom: 18px; }
+/* Rótulo do campo. */
+.input-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; color: var(--ink-soft); }
+/* Caixa de digitação. */
+.input-group input {
+    width: 100%; padding: 13px 14px; border: 1px solid #cbd5e1; border-radius: 10px;
+    font: inherit; font-size: 16px; color: var(--ink); background: #fff;
+}
+/* Campo selecionado: destaque roxo. */
+.input-group input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15); }
+/* Campo com erro: borda vermelha. */
+.input-group input.invalid { border-color: #dc2626; box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1); }
+/* Mensagem de erro embaixo do campo (aparece via auth.js). */
+.field-error { display: block; margin-top: 6px; color: #dc2626; font-size: 13px; }
+/* Dica pequena ("Mínimo de 8 caracteres"). */
+.hint-text { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
+/* Faz o atributo hidden realmente esconder o elemento. */
+[hidden] { display: none !important; }
+
+/* Caixa de aviso geral. */
+.alert { padding: 12px 14px; border-radius: 10px; font-size: 14px; margin-bottom: 18px; }
+/* Variação vermelha de erro. */
+.alert-error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+/* Quando o .btn é um <button>: tira borda padrão e usa a fonte da página. */
+button.btn { border: none; cursor: pointer; font-family: inherit; }
+/* Botão de largura total (formulários). */
+.btn-block { width: 100%; margin-top: 4px; }
+/* Botão desativado (cinza). */
+.btn:disabled { background: #94a3b8; cursor: not-allowed; }
+/* Botão com contorno (Verificar status). "button." aumenta a prioridade para vencer o button.btn acima. */
+button.btn-outline, .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+/* Hover do botão com contorno. */
+.btn-outline:hover { background: #eef2ff; }
+
+/* Caixa "você ainda não fez nenhuma compra". */
+.empty { margin-top: 28px; padding: 40px 24px; text-align: center; background: var(--alt); border: 1px dashed #cbd5e1; border-radius: 14px; }
+/* Texto da caixa vazia. */
+.empty p { margin-bottom: 16px; }
+
+/* Lista de pedidos. */
+.orders { list-style: none; margin-top: 24px; display: grid; gap: 14px; }
+/* Cada pedido: card com informações à esquerda e status à direita. */
+.order {
+    display: grid; grid-template-columns: 1fr auto; gap: 12px 16px; align-items: center;
+    background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px;
+}
+/* Nome do produto no pedido. */
+.order h2 { font-size: 17px; margin-bottom: 2px; }
+/* Data e valor. */
+.order .muted { font-size: 14px; }
+/* Código de referência (pode quebrar linha). */
+.order-ref { font-size: 12px; color: var(--muted); word-break: break-all; margin-top: 4px; }
+/* Coluna do status e botão. */
+.order-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+/* Bloco expansível com o código Pix (ocupa a linha toda). */
+.order-pix { grid-column: 1 / -1; font-size: 14px; }
+/* Texto clicável "Ver código Pix". */
+.order-pix summary { cursor: pointer; color: var(--primary); font-weight: 600; }
+/* Área do código Pix. */
+.order-pix textarea {
+    width: 100%; height: 76px; margin-top: 10px; padding: 10px; resize: none; font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; border: 1px dashed #94a3b8; border-radius: 8px;
+}
+
+/* Selo arredondado de status. */
+.status-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+/* Amarelo: aguardando. */
+.status-pending { background: #fef3c7; color: #b45309; }
+/* Verde: pago. */
+.status-paid { background: #d1fae5; color: #047857; }
+/* Vermelho: falhou/cancelado. */
+.status-failed, .status-canceled { background: #fee2e2; color: #b91c1c; }
+/* Cinza: expirado. */
+.status-expired { background: #e5e7eb; color: #4b5563; }
+
+/* CELULAR de novo: ajustes das páginas de conta e pedidos (login, cadastro, Meus pedidos). */
+@media (max-width: 860px) {
+    .nav-links { gap: 12px; font-size: 14px; }
+    .nav-user { display: none; }
+    .account { padding: 28px 16px 60px; }
+    .account-card { padding: 24px 20px; }
+    .order { grid-template-columns: 1fr; }
+    .order-side { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+
+/* ---------- Cabeçalho: navegação enxuta (Entrar + Comprar) e menu da conta ---------- */
+.nav-link { color: var(--text); text-decoration: none; font-weight: 500; font-size: 15px; padding: 8px 4px; }
+.nav-link:hover { color: var(--primary); }
+
+/* Menu da conta: <details> nativo (abre/fecha sem JavaScript). */
+.user-menu { position: relative; }
+.user-menu summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    padding: 4px 8px 4px 4px; border-radius: 999px; border: 1px solid var(--line); background: #fff;
+}
+.user-menu summary::-webkit-details-marker { display: none; }
+.user-menu summary:hover { border-color: #cbd5e1; }
+.user-menu summary:focus-visible { outline: 3px solid rgba(79, 70, 229, 0.4); outline-offset: 2px; }
+.avatar {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
+}
+.user-name { font-weight: 600; color: var(--ink); font-size: 14px; }
+.chev { color: var(--muted); transition: transform .15s; }
+.user-menu[open] .chev { transform: rotate(180deg); }
+.menu-panel {
+    position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px; background: #fff;
+    border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(15, 23, 42, .12);
+    padding: 6px; display: flex; flex-direction: column; z-index: 20;
+}
+.menu-email { padding: 8px 10px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); margin-bottom: 4px; overflow-wrap: anywhere; }
+.menu-panel a, .menu-panel button {
+    display: block; width: 100%; text-align: left; padding: 9px 10px; border-radius: 8px; border: 0;
+    background: none; font: inherit; font-size: 14px; color: var(--text); text-decoration: none; cursor: pointer;
+}
+.menu-panel a:hover, .menu-panel button:hover { background: var(--alt); color: var(--primary); }
+@media (max-width: 560px) { .user-name, .chev { display: none; } .user-menu summary { padding: 3px; } }

@@ -1,0 +1,60 @@
+<%#
+  ARQUIVO: src/views/register.ejs
+  O QUE É: a página de criar conta (rota "/cadastro").
+  RECEBE do controller: storeName, user e next.
+  Comprar exige conta: nome e e-mail do cadastro são usados no pedido e ficam no histórico.
+%>
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Criar conta | <%= storeName %></title>
+    <link rel="stylesheet" href="/css/landing.css">
+    <script src="/js/auth.js" defer></script>
+</head>
+
+<body>
+    <%# Cabeçalho comum do site. %>
+    <%- include('partials/header', { minimal: true }) %>
+
+    <%# Cartão central de cadastro. %>
+    <main class="account">
+        <section class="account-card">
+            <h1>Criar conta</h1>
+            <%# Cadastro obrigatório para comprar: nome e e-mail daqui são usados na compra. %>
+            <p class="muted"><%= next === '/checkout' ? 'Crie sua conta para finalizar a compra. Usaremos seu nome e e-mail no pedido.' : 'Com uma conta você compra e acompanha todas as suas compras.' %></p>
+
+            <div id="formAlert" class="alert alert-error" role="alert" hidden></div>
+
+            <%# data-mode="register": o auth.js chama /api/auth/register e, em caso de sucesso, redireciona para data-next. %>
+            <form id="authForm" data-mode="register" data-next="<%= next %>" novalidate>
+                <div class="input-group">
+                    <label for="name">Nome completo</label>
+                    <input type="text" id="name" name="name" required maxlength="120" autocomplete="name" placeholder="Ex: Maria Silva">
+                    <small class="field-error" id="error-name" hidden></small>
+                </div>
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required maxlength="160" autocomplete="email" placeholder="maria@email.com">
+                    <small class="field-error" id="error-email" hidden></small>
+                </div>
+                <div class="input-group">
+                    <label for="password">Senha</label>
+                    <%# Senha: mínimo de 8 e máximo de 128 caracteres (o servidor valida de novo). new-password pede ao navegador para sugerir uma senha forte. %>
+                    <input type="password" id="password" name="password" required minlength="8" maxlength="128" autocomplete="new-password">
+                    <small class="hint-text">Mínimo de 8 caracteres.</small>
+                    <small class="field-error" id="error-password" hidden></small>
+                </div>
+                <button type="submit" class="btn btn-block" id="submitBtn">Criar conta</button>
+            </form>
+
+            <%# Link para o login, mantendo o destino (next). %>
+            <p class="account-switch">Já tem conta? <a href="/entrar?next=<%= next %>">Entrar</a></p>
+        </section>
+    </main>
+</body>
+
+</html>
