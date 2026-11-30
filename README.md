@@ -2,11 +2,12 @@
 
 Loja de ebooks de programação ("Ebook Dev Fullstack") com checkout via **Pix** integrado ao gateway **Juntos Se Faz** (ambiente de staging/sandbox, sem dinheiro real), com **login de usuários** e **histórico de compras**.
 
-**Aplicação hospedada:** <https://bytebook.onrender.com/>
+**Aplicação hospedada:** <https://bytebook.onrender.com/> (Render + PostgreSQL no Neon, gateway em staging)
 
 ## Sumário
 
 - [Objetivo](#objetivo)
+- [Requisitos do desafio](#requisitos-do-desafio)
 - [Funcionalidades](#funcionalidades)
 - [Tecnologias](#tecnologias)
 - [Gateway escolhido e integração](#gateway-escolhido-e-integração)
@@ -27,6 +28,33 @@ Loja de ebooks de programação ("Ebook Dev Fullstack") com checkout via **Pix**
 ## Objetivo
 
 Permitir que um usuário cadastrado compre um produto digital, gere um Pix e acompanhe o status do pagamento em tempo real, e consulte o histórico das suas compras. Projeto desenvolvido para o desafio técnico de Desenvolvedor Full Stack Júnior.
+
+## Requisitos do desafio
+
+| Requisito | Onde está atendido |
+|---|---|
+| Pagamento integrado ao gateway (staging/sandbox) | [Gateway escolhido e integração](#gateway-escolhido-e-integração), `src/gateways/juntosefazGateway.js` |
+| README com nome, descrição, objetivo, tecnologias | Início deste arquivo, [Objetivo](#objetivo) e [Tecnologias](#tecnologias) |
+| Como rodar o projeto | [Executando](#executando) (Docker e sem Docker) e [Testando manualmente](#testando-manualmente) |
+| Variáveis de ambiente e `.env.example` | [Variáveis de ambiente](#variáveis-de-ambiente) e arquivo `.env.example` (sem segredos) |
+| Gateway escolhido e explicação da integração | [Gateway escolhido e integração](#gateway-escolhido-e-integração) |
+| Funcionalidades | [Funcionalidades](#funcionalidades) |
+| Explicação do uso de IA | [Uso de Inteligência Artificial](#uso-de-inteligência-artificial) |
+| Link da aplicação hospedada | [Aplicação hospedada](#aplicação-hospedada) |
+| Repositório próprio (não é fork) | https://github.com/Jeferson7770/bytebook |
+
+Diferenciais:
+
+| Diferencial | Situação |
+|---|---|
+| Autenticação | Feito: cadastro, login e logout com sessão em cookie `HttpOnly` ([Autenticação e histórico](#autenticação-e-histórico)) |
+| Histórico de transações | Feito: página "Meus pedidos" e `GET /api/me/payments` |
+| Webhooks | Não implementado: a documentação da API v1 não descreve envio de eventos; o status é atualizado por consulta periódica ([Webhooks](#webhooks)) |
+| Testes | Feito: 52 testes automatizados ([Testes automatizados](#testes-automatizados)) |
+| Docker | Feito: `Dockerfile` e `docker-compose.yml` com healthcheck |
+| Deploy | Feito: Render (aplicação) e Neon (PostgreSQL) ([Deploy](#deploy)) |
+| Segurança | Feito ([Segurança](#segurança)) |
+| Documentação da API | Feito: OpenAPI em [`docs/openapi.yaml`](docs/openapi.yaml) |
 
 ## Funcionalidades
 
@@ -56,6 +84,8 @@ Permitir que um usuário cadastrado compre um produto digital, gere um Pix e aco
 | express-rate-limit | Limite de requisições por IP |
 | dotenv | Variáveis de ambiente |
 | Docker / Docker Compose | Ambiente reproduzível |
+| Render | Hospedagem da aplicação (Web Service com Docker) |
+| Neon | PostgreSQL gerenciado usado na versão hospedada |
 | `node:test` | Testes automatizados |
 
 ## Gateway escolhido e integração
@@ -139,6 +169,7 @@ src/
 public/                   css/ e js/ (main.js, auth.js, orders.js)
 tests/                    testes automatizados e helpers/fakes.js
 docs/openapi.yaml         documentação da API
+neon.ts                   configuração do Neon CLI (opcional; o app não depende dele)
 ```
 
 Fluxo interno: rota → validação → controller → service (regras) → repository (banco) ou gateway (serviço externo).
@@ -163,7 +194,8 @@ Copie `.env.example` para `.env` e preencha:
 |---|---|
 | `PORT` | Porta da aplicação (padrão 3000) |
 | `NODE_ENV` | `development` ou `production` (em `production` a simulação de aprovação é desativada e o cookie de sessão fica `Secure`) |
-| `DATABASE_URL` | Conexão do PostgreSQL (execução local) |
+| `DATABASE_URL` | Conexão do PostgreSQL: local (`postgres://usuario:senha@localhost:5432/banco`) ou Neon (URL com `?sslmode=require`) |
+| `DATABASE_URL_UNPOOLED` | Opcional. URL direta (sem pooler) do Neon, útil para migrações; o app não a utiliza |
 | `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` | Credenciais do banco criado pelo Docker Compose |
 | `DB_PORT` | Porta do banco exposta no seu computador (padrão 5433) |
 | `JUNTOSEFAZ_BASE_URL` | URL base da API do gateway (staging) |
@@ -192,7 +224,7 @@ npm install
 npm start                 # ou: npm run dev
 ```
 
-Requer Node 20+ e um PostgreSQL acessível em `DATABASE_URL`.
+Requer Node 20+ e um PostgreSQL acessível em `DATABASE_URL` (pode ser um banco local ou um banco do Neon).
 
 ## Testando manualmente
 
@@ -235,7 +267,8 @@ Nos testes de API, o banco é substituído por uma versão em memória (`tests/h
 - Validação de entradas no servidor (Zod) e queries SQL parametrizadas.
 - Logs de erro sem cabeçalhos de autenticação.
 - Helmet (CSP, sem scripts inline), rate limiting (pagamentos, login e consulta) e limite de tamanho do corpo.
-- Container como usuário não-root; banco exposto apenas em `127.0.0.1`.
+- Container como usuário não-root; banco do Docker Compose exposto apenas em `127.0.0.1`.
+- Em produção, a conexão com o banco do Neon usa SSL (`sslmode=require` na `DATABASE_URL`).
 
 ## Decisões técnicas e limitações
 
@@ -249,9 +282,28 @@ Nos testes de API, o banco é substituído por uma versão em memória (`tests/h
 
 ## Deploy
 
-O projeto roda em qualquer serviço que execute Docker e ofereça PostgreSQL (por exemplo, Render). Em resumo: crie um banco PostgreSQL, crie um *Web Service* a partir do `Dockerfile`, defina `DATABASE_URL` (a URL **interna** do banco), `JUNTOSEFAZ_API_KEY`, `JUNTOSEFAZ_BASE_URL` e `JUNTOSEFAZ_SANDBOX_MOCK=false`, e configure o health check em `/health`. Em produção o app confia no proxy HTTPS (`trust proxy`) para marcar o cookie como `Secure`.
+A versão hospedada usa **Render** (aplicação, com o `Dockerfile`) e **Neon** (PostgreSQL gerenciado). Endereço: <https://bytebook.onrender.com/>.
 
-Atenção: com `NODE_ENV=production` o botão "Simular pagamento aprovado" é desativado. Para demonstrar o fluxo completo em uma versão hospedada de testes (staging, sem dinheiro real), defina `ENABLE_SANDBOX_TOOLS=true`; em um ambiente com pagamentos reais, deixe `false`.
+Como foi publicado:
+
+1. **Banco:** projeto criado no Neon; a string de conexão (`DATABASE_URL`, com `sslmode=require`) foi copiada para o Render. As tabelas são criadas sozinhas na primeira inicialização.
+2. **Aplicação:** *Web Service* no Render a partir do repositório do GitHub, ambiente **Docker**, branch `main`, health check em `/health`.
+3. **Variáveis de ambiente no Render** (os valores ficam só no painel, nunca no Git):
+
+| Variável | Valor |
+|---|---|
+| `DATABASE_URL` | URL de conexão do Neon |
+| `JUNTOSEFAZ_API_KEY` | Token do gateway (staging) |
+| `JUNTOSEFAZ_BASE_URL` | `https://www.juntosefaz.com.br/gateway/api/v1` |
+| `JUNTOSEFAZ_SANDBOX_MOCK` | `false` |
+| `NODE_ENV` | `production` |
+| `ENABLE_SANDBOX_TOOLS` | `true` (mantém o botão "Simular pagamento aprovado" na demo; use `false` com pagamentos reais) |
+
+4. A cada `git push` na branch `main`, o Render reconstrói e publica a aplicação.
+
+Em produção o app confia no proxy HTTPS (`trust proxy`), o que permite marcar o cookie de sessão como `Secure`. Com `NODE_ENV=production` a simulação de aprovação fica desativada, a menos que `ENABLE_SANDBOX_TOOLS=true`.
+
+O projeto roda em qualquer serviço que execute Docker e ofereça PostgreSQL; Render e Neon foram a escolha por terem plano gratuito.
 
 ## Uso de Inteligência Artificial
 
@@ -259,9 +311,18 @@ Atenção: com `NODE_ENV=production` o botão "Simular pagamento aprovado" é de
 - **Como trabalhei:** estudei a documentação do gateway Juntos Se Faz e, com a IA, desenvolvi o projeto por partes, de forma separada e organizada (configuração, banco de dados, validação, integração com o gateway, serviço de checkout, autenticação, histórico, front-end, Docker, testes e documentação). Participei da análise, da verificação e da checagem do código em cada etapa.
 - **Etapas e trechos com apoio de IA:** análise do projeto contra o enunciado do desafio e a documentação do gateway; correções de segurança (preço definido no servidor, referências aleatórias, resposta sem dados pessoais, rate limit, cabeçalhos de segurança); organização em camadas (rotas, controller, service, repository, gateway); validação com Zod e CPF; autenticação (cadastro, login, sessões) e histórico de compras; polling de status no front-end; Dockerfile e Docker Compose; testes automatizados; páginas de venda, checkout, conta e pedidos; README e documentação OpenAPI.
 - **Finalidade:** acelerar a escrita do código, apontar falhas e inconsistências (por exemplo, valor enviado em centavos a um gateway que espera reais) e alinhar a integração à documentação oficial.
-- **Minha participação:** forneci a documentação do gateway, conferi o que foi proposto, executei o projeto com Docker, diagnostiquei problemas de ambiente que surgiram (porta ocupada, variáveis de ambiente, senha do banco) e testei o fluxo completo (geração do Pix, consulta de status e aprovação simulada) contra o ambiente de staging do gateway com o meu token.
+- **Minha participação:** forneci a documentação do gateway, conferi o que foi proposto, executei o projeto com Docker, diagnostiquei problemas de ambiente que surgiram (porta ocupada, variáveis de ambiente, senha do banco), testei o fluxo completo (geração do Pix, consulta de status e aprovação simulada) contra o ambiente de staging do gateway com o meu token, criei o banco no Neon, publiquei a aplicação no Render e validei o fluxo no site hospedado.
 - **Revisão e validação:** o código foi revisado por mim a cada etapa e validado na prática com a execução em Docker e os testes contra o staging; os testes automatizados cobrem validação de CPF, normalização de status, catálogo de produtos, autenticação, histórico, os endpoints da API e a integração com o gateway.
 
 ## Aplicação hospedada
 
-[https://bytebook.onrender.com/]
+<https://bytebook.onrender.com/>
+
+Como testar na versão hospedada (gateway em staging, sem dinheiro real):
+
+1. Abra o link e clique em **Comprar**; crie uma conta com dados fictícios.
+2. No checkout informe o CPF de teste `529.982.247-25` e clique em **Gerar Pagamento Pix**.
+3. Clique em **Simular pagamento aprovado**: o status muda para **Pago**.
+4. Abra **Meus pedidos** (menu da conta) para ver o histórico.
+
+Observação: no plano gratuito do Render a aplicação "dorme" após 15 minutos sem acessos, e o primeiro acesso depois disso pode levar cerca de 1 minuto para responder.
