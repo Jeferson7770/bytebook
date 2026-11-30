@@ -2,6 +2,8 @@
 
 Loja de ebooks de programação ("Ebook Dev Fullstack") com checkout via **Pix** integrado ao gateway **Juntos Se Faz** (ambiente de staging/sandbox, sem dinheiro real), com **login de usuários** e **histórico de compras**.
 
+**Aplicação hospedada:** <https://bytebook.onrender.com/>
+
 ## Sumário
 
 - [Objetivo](#objetivo)
@@ -262,4 +264,4 @@ Atenção: com `NODE_ENV=production` o botão "Simular pagamento aprovado" é de
 
 ## Aplicação hospedada
 
-[PREENCHER: link do deploy, ou escreva "Não hospedada".]
+[https://bytebook.onrender.com/]
